@@ -6,6 +6,9 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Chigo turns long videos into short clips worth watching. Podcasts, long interviews, live coaching sessions, webinars, talks and long-form YouTube videos become finished short vertical clips with hooks, captions and branding, in English or German. You approve, I schedule." />
     <link rel="icon" href="data:," />
+    <link rel="alternate" hreflang="en" href="https://chigoclips.com/" />
+    <link rel="alternate" hreflang="de" href="https://chigoclips.com/de/" />
+    <link rel="alternate" hreflang="x-default" href="https://chigoclips.com/" />
     <title>Short-Form Clips from Long-Form Video by Chigo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,6 +81,9 @@
       nav { display: flex; align-items: center; gap: clamp(.25rem, 2vw, 1.25rem); }
       nav a { text-decoration: none; font-weight: 600; font-size: .95rem; padding: .65rem .5rem; }
       nav a:hover { color: var(--accent); }
+      .lang-switch { display: inline-flex; align-items: center; gap: .35rem; font-family: "IBM Plex Mono", monospace; font-size: .82rem; font-weight: 600; }
+      .lang-switch a { padding: .65rem .15rem; }
+      .lang-switch .active { color: var(--accent); text-decoration: underline; text-underline-offset: .25rem; }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
         min-height: 2.875rem; padding: .7rem 1.35rem; border-radius: 999px;
@@ -90,7 +96,7 @@
       .btn-ghost { background: transparent; color: var(--ink); }
       .btn-ghost:hover { background: var(--ink); color: var(--bg); }
       nav .btn { min-height: 2.75rem; padding: .55rem 1.1rem; }
-      @media (max-width: 40rem) { nav a:not(.btn) { display: none; } }
+      @media (max-width: 40rem) { nav a:not(.btn) { display: none; } nav .lang-switch a { display: inline; } }
       @media (prefers-reduced-motion: reduce) { .btn-primary:hover { transform: none; } }
 
       /* ---------- Hero ---------- */
@@ -290,12 +296,11 @@
   <body>
     <header>
       <div class="wrap header-inner">
-        <a class="brand" href="#top">Chigo
-          <small>Short-form clips from long-form video</small>
-        </a>
+        <span></span>
         <nav aria-label="Page sections">
           <a href="#work">Clips</a>
           <a href="#process">Process</a>
+          <span class="lang-switch" aria-label="Language"><a class="active" href="./" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="de/" lang="de">DE</a></span>
           <a class="btn btn-primary" href="#contact">Paid trial</a>
         </nav>
       </div>
