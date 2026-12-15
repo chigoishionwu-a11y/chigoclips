@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Chigo turns long videos into short clips worth watching. Podcasts, long interviews, live coaching sessions, webinars, talks and long-form YouTube videos become finished short vertical clips with hooks, captions and branding, in English or German. You approve, I schedule." />
+    <link rel="icon" href="data:," />
+    <title>Short-Form Clips from Long-Form Video by Chigo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eceef1;
+        --bg-raised: #f7f8fa;
+        --ink: #14161b;
+        --ink-soft: #454b57;
+        --line: #c9cdd6;
+        --accent: #2438d8;
+        --accent-ink: #ffffff;
+        --signal: #4d7c0f;
+        --panel: #14161b;
+        --panel-ink: #f2f3f6;
+        --panel-soft: #a7adb9;
+        --lime: #c8f04b;
+        --shadow: 0 24px 48px -24px rgba(20, 22, 27, 0.35);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d0f13;
+          --bg-raised: #15181f;
+          --ink: #f2f3f6;
+          --ink-soft: #a7adb9;
+          --line: #2a2f3a;
+          --accent: #c8f04b;
+          --accent-ink: #14161b;
+          --signal: #c8f04b;
+          --panel: #171b23;
+          --panel-ink: #f2f3f6;
+          --panel-soft: #9aa1af;
+          --shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Libre Franklin", system-ui, -apple-system, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      ::selection { background: var(--lime); color: #14161b; }
+      a { color: inherit; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+      .wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; min-height: 4rem; padding-top: .5rem; padding-bottom: .5rem;
+      }
+      .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; text-decoration: none; line-height: 1.15; }
+      .brand small { display: block; font-weight: 500; font-size: .78rem; color: var(--ink-soft); letter-spacing: .02em; }
+      nav { display: flex; align-items: center; gap: clamp(.25rem, 2vw, 1.25rem); }
+      nav a { text-decoration: none; font-weight: 600; font-size: .95rem; padding: .65rem .5rem; }
+      nav a:hover { color: var(--accent); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        min-height: 2.875rem; padding: .7rem 1.35rem; border-radius: 999px;
+        font: inherit; font-weight: 700; font-size: .98rem; text-decoration: none;
+        border: 1.5px solid var(--ink); cursor: pointer;
+        transition: transform .15s ease, background .15s ease, color .15s ease;
+      }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-primary:hover { transform: translateY(-2px); }
+      .btn-ghost { background: transparent; color: var(--ink); }
+      .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+      nav .btn { min-height: 2.75rem; padding: .55rem 1.1rem; }
+      @media (max-width: 40rem) { nav a:not(.btn) { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .btn-primary:hover { transform: none; } }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: clamp(3rem, 8vw, 5rem) 0 clamp(2.5rem, 6vw, 3.5rem); }
+      .hero-grid {
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        gap: clamp(2rem, 6vw, 4.5rem); align-items: center;
+      }
+      @media (max-width: 56rem) { .hero-grid { grid-template-columns: 1fr; } }
+      .hero-tag {
+        display: inline-flex; align-items: center; gap: .55rem;
+        font-family: "IBM Plex Mono", monospace; font-size: .8rem; letter-spacing: .06em;
+        border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem;
+        background: var(--bg-raised); margin: 0 0 1.5rem;
+      }
+      .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--signal); flex: none; }
+      @media (prefers-reduced-motion: no-preference) {
+        .dot { animation: pulse 2.2s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+      }
+      h1 {
+        font-size: clamp(2.6rem, 6.5vw, 4.6rem); line-height: 1.02;
+        letter-spacing: -0.03em; font-weight: 800; margin: 0 0 1.4rem;
+      }
+      h1 .serif, h2 .serif { font-family: "Newsreader", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -0.01em; }
+      .hero-lede { font-size: clamp(1.08rem, 2vw, 1.25rem); color: var(--ink-soft); max-width: 34rem; margin: 0 0 2rem; }
+      .hero-lede strong { color: var(--ink); }
+      .hero-formats {
+        color: var(--ink-soft); font-size: .98rem; line-height: 1.55;
+        max-width: 34rem; margin: -1.15rem 0 2rem;
+      }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+      .hero-note {
+        margin: 1.5rem 0 0; font-family: "IBM Plex Mono", monospace;
+        font-size: .83rem; letter-spacing: .02em; color: var(--ink-soft); line-height: 1.7;
+      }
+      .hero-note b { color: var(--signal); font-weight: 500; }
+
+      /* Editor timeline graphic */
+      .timeline {
+        background: var(--panel); color: var(--panel-ink); border-radius: 1.1rem;
+        padding: 1.4rem 1.4rem 1.2rem; box-shadow: var(--shadow);
+        font-family: "IBM Plex Mono", monospace;
+      }
+      .timeline-head { display: flex; justify-content: space-between; gap: 1rem; font-size: .75rem; color: var(--panel-soft); margin-bottom: 1rem; }
+      .timeline-head b { color: var(--lime); font-weight: 500; }
+      .ruler {
+        height: .7rem; margin-bottom: .8rem; opacity: .5;
+        background: repeating-linear-gradient(90deg, var(--panel-soft) 0 1px, transparent 1px 2.2rem);
+        border-bottom: 1px solid #333947;
+      }
+      .track { display: flex; align-items: center; gap: .7rem; margin-bottom: .55rem; }
+      .track-label { width: 2.2rem; flex: none; font-size: .7rem; color: var(--panel-soft); }
+      .track-lane { position: relative; flex: 1; height: 2rem; background: #1e232e; border-radius: .35rem; overflow: hidden; }
+      .clip-block { position: absolute; top: .3rem; bottom: .3rem; border-radius: .25rem; }
+      .clip-a { left: 2%; width: 30%; background: #3b4a63; }
+      .clip-b { left: 34%; width: 26%; background: var(--lime); }
+      .clip-c { left: 62%; width: 34%; background: #3b4a63; }
+      .cap-block { position: absolute; top: .45rem; bottom: .45rem; border-radius: .2rem; background: #59637a; }
+      .track-lane svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .playhead { position: relative; height: 0; }
+      .playhead::before {
+        content: ""; position: absolute; left: calc(2.9rem + 47%); top: -7.4rem;
+        width: 2px; height: 7.4rem; background: var(--lime);
+      }
+      .timeline-foot {
+        display: flex; justify-content: space-between; gap: 1rem;
+        font-size: .78rem; color: var(--panel-soft); margin-top: 1rem;
+      }
+      .timeline-foot b { color: var(--panel-ink); font-weight: 500; }
+
+      /* ---------- Sections ---------- */
+      section { padding: clamp(3rem, 7vw, 4.5rem) 0; border-top: 1px solid var(--line); }
+      h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); letter-spacing: -0.025em; line-height: 1.08; font-weight: 800; margin: 0 0 1rem; }
+      .section-lede { color: var(--ink-soft); max-width: 42rem; font-size: 1.1rem; margin: 0 0 2.6rem; }
+      .section-lede strong { color: var(--ink); }
+
+      /* ---------- Work / phones ---------- */
+      .phones {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: clamp(1.5rem, 4vw, 2.8rem); align-items: start;
+      }
+      @media (max-width: 56rem) { .phones { grid-template-columns: 1fr; } .work-item { max-width: 21rem; margin: 0 auto; width: 100%; } }
+      @media (min-width: 56.01rem) {
+        .work-item:nth-child(2) { transform: translateY(2.2rem); }
+        .phones { padding-bottom: 2.2rem; }
+      }
+      .phone {
+        background: #0b0c0f; border-radius: 2.6rem; padding: .65rem;
+        box-shadow: var(--shadow); border: 1px solid #2c3038;
+        transition: transform .25s ease;
+      }
+      .work-item:hover .phone { transform: translateY(-6px) rotate(-.6deg); }
+      @media (prefers-reduced-motion: reduce) { .work-item:hover .phone { transform: none; } }
+      .phone-screen {
+        position: relative; aspect-ratio: 9 / 16; border-radius: 2.05rem; overflow: hidden;
+        color: #fff; display: flex; flex-direction: column;
+        padding: 1.1rem 1.15rem 1.25rem;
+      }
+      .phone video {
+        display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover;
+        border-radius: 2.05rem; background: #0b0c0f;
+      }
+      .screen-1 { background: linear-gradient(165deg, #2b3fe0 0%, #16206e 78%); }
+      .screen-2 { background: linear-gradient(165deg, #173d2a 0%, #0a1f15 78%); }
+      .screen-3 { background: linear-gradient(165deg, #b33c0a 0%, #571d05 78%); }
+      .notch {
+        position: absolute; top: .55rem; left: 50%; transform: translateX(-50%);
+        width: 5.2rem; height: 1.35rem; background: #0b0c0f; border-radius: 999px;
+      }
+      .screen-top {
+        display: flex; justify-content: space-between; align-items: center;
+        font-family: "IBM Plex Mono", monospace; font-size: .72rem; letter-spacing: .05em;
+        color: rgba(255,255,255,.85); margin-top: 1.5rem;
+      }
+      .screen-top .rec { color: var(--lime); }
+      .screen-mid { margin: auto 0; text-align: left; }
+      .screen-kicker { font-family: "IBM Plex Mono", monospace; font-size: .72rem; letter-spacing: .14em; color: rgba(255,255,255,.8); margin: 0 0 .5rem; }
+      .screen-title { font-size: clamp(2.1rem, 3.4vw, 2.7rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; margin: 0 0 1.1rem; }
+      .caption-pill {
+        display: inline-block; background: rgba(0,0,0,.55); border-radius: .55rem;
+        padding: .45rem .7rem; font-weight: 700; font-size: .98rem; line-height: 1.35;
+      }
+      .caption-pill mark { background: var(--lime); color: #14161b; padding: 0 .25rem; border-radius: .2rem; }
+      .screen-wave { width: 100%; height: 2.6rem; margin-top: 1.2rem; opacity: .9; }
+      .screen-bottom { display: flex; align-items: center; gap: .8rem; }
+      .play {
+        flex: none; width: 3rem; height: 3rem; border-radius: 50%;
+        background: #fff; color: #14161b; display: grid; place-items: center;
+      }
+      .play svg { width: 1.05rem; height: 1.05rem; margin-left: .15rem; }
+      .screen-note { font-family: "IBM Plex Mono", monospace; font-size: .72rem; line-height: 1.5; color: rgba(255,255,255,.88); }
+      .progress { height: 3px; background: rgba(255,255,255,.3); border-radius: 99px; margin-top: .9rem; overflow: hidden; }
+      .progress i { display: block; height: 100%; background: var(--lime); border-radius: 99px; }
+      .work-meta { padding: 1.4rem .3rem 0; }
+      .work-meta .job {
+        font-family: "IBM Plex Mono", monospace; font-size: .78rem; letter-spacing: .08em;
+        color: var(--signal); font-weight: 500; margin: 0 0 .45rem;
+      }
+      .work-meta h3 { font-size: 1.35rem; letter-spacing: -0.015em; margin: 0 0 .5rem; line-height: 1.2; }
+      .work-meta p { color: var(--ink-soft); margin: 0; font-size: .99rem; }
+
+      /* ---------- Process + deliverables ---------- */
+      .split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2.5rem, 7vw, 5rem); align-items: start; }
+      @media (max-width: 56rem) { .split { grid-template-columns: 1fr; } }
+      .qc { margin: 0; padding: 0; list-style: none; }
+      .qc li {
+        display: grid; grid-template-columns: 3rem 1fr; gap: 1rem;
+        padding: 1.15rem 0; border-top: 1px solid var(--line);
+      }
+      .qc li:last-child { border-bottom: 1px solid var(--line); }
+      .qc .num { font-family: "IBM Plex Mono", monospace; color: var(--signal); padding-top: .15rem; }
+      .qc h3 { margin: 0 0 .25rem; font-size: 1.12rem; letter-spacing: .01em; }
+      .qc p { margin: 0; color: var(--ink-soft); font-size: .98rem; }
+
+      .deliverables { margin: 0; padding: 0; list-style: none; }
+      .deliverables li {
+        padding: .8rem 0 .8rem 1.9rem; position: relative;
+        border-top: 1px solid var(--line); font-size: 1.02rem;
+      }
+      .deliverables li:last-child { border-bottom: 1px solid var(--line); }
+      .deliverables li::before {
+        content: ""; position: absolute; left: .15rem; top: 1.35rem;
+        width: .65rem; height: .35rem; border-left: 2.5px solid var(--signal);
+        border-bottom: 2.5px solid var(--signal); transform: rotate(-45deg);
+      }
+      .deliverables span { display: block; color: var(--ink-soft); font-size: .95rem; }
+
+      /* ---------- Availability / contact ---------- */
+      .contact-card {
+        background: var(--panel); color: var(--panel-ink); border-radius: 1.4rem;
+        padding: clamp(1.8rem, 5vw, 3rem); box-shadow: var(--shadow);
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        gap: clamp(2rem, 6vw, 4rem); align-items: center;
+      }
+      @media (max-width: 56rem) { .contact-card { grid-template-columns: 1fr; } }
+      .contact-card h2 { color: var(--panel-ink); margin-bottom: .8rem; }
+      .contact-card p { color: var(--panel-soft); font-size: 1.07rem; margin: 0 0 1.8rem; max-width: 30rem; }
+      .contact-card .btn-primary { background: var(--lime); border-color: var(--lime); color: #14161b; }
+      .avail { margin: 0; padding: 0; list-style: none; }
+      .avail li {
+        display: flex; justify-content: space-between; gap: 1.5rem;
+        padding: .9rem 0; border-top: 1px solid #333947; font-size: 1rem;
+      }
+      .avail li:last-child { border-bottom: 1px solid #333947; }
+      .avail .k { color: var(--panel-soft); }
+      .avail .v { font-weight: 700; text-align: right; }
+      .avail .v .lime { color: var(--lime); }
+
+      footer { border-top: 1px solid var(--line); padding: 2rem 0 2.6rem; }
+      .footer-inner {
+        display: flex; flex-wrap: wrap; gap: .8rem 2rem; justify-content: space-between;
+        color: var(--ink-soft); font-size: .92rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-inner">
+        <a class="brand" href="#top">Chigo
+          <small>Short-form clips from long-form video</small>
+        </a>
+        <nav aria-label="Page sections">
+          <a href="#work">Clips</a>
+          <a href="#process">Process</a>
+          <a class="btn btn-primary" href="#contact">Paid trial</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <div class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <p class="hero-tag"><span class="dot" aria-hidden="true"></span> PODCASTERS, COACHES AND CREATORS</p>
+              <h1>I turn long videos into short clips <span class="serif">worth watching.</span></h1>
+              <p class="hero-lede">
+                You do not need more content. You need the <strong>strongest moments</strong> from
+                what you have already published, packaged so new people can discover them. After
+                <strong>seven years in online marketing</strong>, I know what makes people
+                <strong>stop, watch and share</strong>. I add the hook, captions and branding, and
+                prepare every clip in <strong>English or German</strong>.
+              </p>
+              <p class="hero-formats">I work with podcasts, long interviews, live coaching sessions, webinars, talks and long-form YouTube videos.</p>
+              <div class="hero-ctas">
+                <a class="btn btn-primary" href="#work">See the clips</a>
+                <a class="btn btn-ghost" href="#process">How it works</a>
+              </div>
+              <p class="hero-note"><b>You approve, I schedule.</b> No timestamps needed from you.<br />No editing software. No daily uploading.</p>
+            </div>
+
+            <div class="timeline" aria-hidden="true">
+              <div class="timeline-head"><span>TIMELINE: EPISODE_042</span><span>PLAYHEAD <b>00:23:41</b></span></div>
+              <div class="ruler"></div>
+              <div class="track">
+                <span class="track-label">V1</span>
+                <div class="track-lane">
+                  <span class="clip-block clip-a"></span>
+                  <span class="clip-block clip-b"></span>
+                  <span class="clip-block clip-c"></span>
+                </div>
+              </div>
+              <div class="track">
+                <span class="track-label">CC</span>
+                <div class="track-lane">
+                  <span class="cap-block" style="left:35%;width:5%"></span>
+                  <span class="cap-block" style="left:41.5%;width:6%"></span>
+                  <span class="cap-block" style="left:49%;width:5%"></span>
+                  <span class="cap-block" style="left:55.5%;width:4%"></span>
+                </div>
+              </div>
+              <div class="track">
+                <span class="track-label">A1</span>
+                <div class="track-lane">
+                  <svg viewBox="0 0 400 32" preserveAspectRatio="none">
+                    <path d="M0 16 L14 10 L28 22 L42 8 L56 20 L70 13 L84 24 L98 9 L112 19 L126 12 L140 25 L154 7 L168 21 L182 11 L196 23 L210 8 L224 18 L238 12 L252 24 L266 9 L280 20 L294 13 L308 22 L322 10 L336 19 L350 12 L364 23 L378 11 L400 16"
+                      fill="none" stroke="#8b95ab" stroke-width="2" />
+                  </svg>
+                </div>
+              </div>
+              <div class="playhead"></div>
+              <div class="timeline-foot">
+                <span><b>60:00</b> of conversation</span>
+                <span>→</span>
+                <span><b>0:45</b> that travels</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= CLIPS ================= -->
+      <section id="work">
+        <div class="wrap">
+          <h2>Three clips, <span class="serif">three jobs.</span></h2>
+          <p class="section-lede">
+            <strong>Publishing long-form video every week but posting short clips inconsistently?</strong>
+            That&rsquo;s the gap these close. Each clip focuses on one of the three things that
+            usually decide whether a short clip works: <strong>the hook, the story or the accuracy</strong>.
+          </p>
+
+          <div class="phones">
+            <!--
+              CLIP 1: replace the .phone-screen block below with:
+              <video src="assets/clip-1.mp4" poster="assets/clip-1.jpg" controls playsinline preload="metadata"></video>
+            -->
+            <article class="work-item">
+              <div class="phone">
+                <div class="phone-screen screen-1">
+                  <span class="notch" aria-hidden="true"></span>
+                  <div class="screen-top"><span>CLIP 01</span><span class="rec">● 0:00 / 0:45</span></div>
+                  <div class="screen-mid">
+                    <p class="screen-kicker">THE STRONGEST MOMENT</p>
+                    <p class="screen-title">THE<br />HOOK</p>
+                    <span class="caption-pill">“Nobody tells you <mark>this part</mark>…”</span>
+                    <svg class="screen-wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0 20 L12 14 L24 27 L36 9 L48 24 L60 15 L72 30 L84 8 L96 22 L108 13 L120 28 L132 10 L144 25 L156 16 L168 31 L180 9 L192 23 L204 14 L216 27 L228 11 L240 24 L252 15 L264 29 L276 12 L300 20"
+                        fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.5" />
+                    </svg>
+                  </div>
+                  <div class="screen-bottom">
+                    <span class="play" aria-hidden="true">
+                      <svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="screen-note">CLIP 01 LANDS HERE<br />final export, 9:16</span>
+                  </div>
+                  <div class="progress" aria-hidden="true"><i style="width:18%"></i></div>
+                </div>
+              </div>
+              <div class="work-meta">
+                <p class="job">01. STRONGEST HOOK &amp; PAYOFF</p>
+                <h3>Stops the scroll, earns the ending</h3>
+                <p>The sharpest moment in the conversation, opened at its most arresting line and cut so the payoff actually lands.</p>
+              </div>
+            </article>
+
+            <!--
+              CLIP 2: replace the .phone-screen block below with:
+              <video src="assets/clip-2.mp4" poster="assets/clip-2.jpg" controls playsinline preload="metadata"></video>
+            -->
+            <article class="work-item">
+              <div class="phone">
+                <div class="phone-screen screen-2">
+                  <span class="notch" aria-hidden="true"></span>
+                  <div class="screen-top"><span>CLIP 02</span><span class="rec">● 0:00 / 0:58</span></div>
+                  <div class="screen-mid">
+                    <p class="screen-kicker">HEADLINE + B-ROLL</p>
+                    <p class="screen-title">THE<br />STORY</p>
+                    <span class="caption-pill">“It started with <mark>one decision</mark>…”</span>
+                    <svg class="screen-wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0 20 L14 25 L28 13 L42 28 L56 16 L70 10 L84 26 L98 18 L112 30 L126 12 L140 22 L154 15 L168 29 L182 11 L196 24 L210 17 L224 31 L238 13 L252 23 L266 14 L280 27 L300 20"
+                        fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.5" />
+                    </svg>
+                  </div>
+                  <div class="screen-bottom">
+                    <span class="play" aria-hidden="true">
+                      <svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="screen-note">CLIP 02 LANDS HERE<br />final export, 9:16</span>
+                  </div>
+                  <div class="progress" aria-hidden="true"><i style="width:42%"></i></div>
+                </div>
+              </div>
+              <div class="work-meta">
+                <p class="job">02. HEADLINE + B-ROLL</p>
+                <h3>A story you can follow muted</h3>
+                <p>A clear on-screen headline sets the promise, and B-roll carries the middle so the clip never sits still.</p>
+              </div>
+            </article>
+
+            <!--
+              CLIP 3: replace the .phone-screen block below with:
+              <video src="assets/clip-3.mp4" poster="assets/clip-3.jpg" controls playsinline preload="metadata"></video>
+            -->
+            <article class="work-item">
+              <div class="phone">
+                <div class="phone-screen screen-3">
+                  <span class="notch" aria-hidden="true"></span>
+                  <div class="screen-top"><span>CLIP 03</span><span class="rec">● 0:00 / 0:37</span></div>
+                  <div class="screen-mid">
+                    <p class="screen-kicker">CAPTION ACCURACY</p>
+                    <p class="screen-title">EVERY<br />WORD</p>
+                    <span class="caption-pill">“Genau <mark>so</mark> war es.”</span>
+                    <svg class="screen-wave" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0 20 L12 26 L24 12 L36 23 L48 15 L60 29 L72 10 L84 21 L96 14 L108 27 L120 9 L132 24 L144 16 L156 30 L168 12 L180 22 L192 15 L204 28 L216 11 L228 25 L240 14 L252 26 L264 13 L276 24 L300 20"
+                        fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.5" />
+                    </svg>
+                  </div>
+                  <div class="screen-bottom">
+                    <span class="play" aria-hidden="true">
+                      <svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="screen-note">CLIP 03 LANDS HERE<br />final export, 9:16</span>
+                  </div>
+                  <div class="progress" aria-hidden="true"><i style="width:66%"></i></div>
+                </div>
+              </div>
+              <div class="work-meta">
+                <p class="job">03. CAPTION ACCURACY</p>
+                <h3>Every word, checked</h3>
+                <p>Captions reviewed word by word in English or German, so the names, terms and timing are right, not just close.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROCESS + DELIVERABLES ================= -->
+      <section id="process">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <h2>Every clip passes <span class="serif">four checks.</span></h2>
+              <p class="section-lede">The same quality pass on every clip. If something fails a check, I fix it before it goes out.</p>
+              <ol class="qc">
+                <li>
+                  <span class="num">01</span>
+                  <div>
+                    <h3>HOOK</h3>
+                    <p>Starts at the strongest moment, so the opening line earns the next three seconds.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="num">02</span>
+                  <div>
+                    <h3>PACE</h3>
+                    <p>Dead air, repeats and filler come out. The clip keeps moving, but it never feels rushed.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="num">03</span>
+                  <div>
+                    <h3>PAYOFF &amp; FRAME</h3>
+                    <p>The ending lands, and the speaker stays framed for vertical throughout.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="num">04</span>
+                  <div>
+                    <h3>WORDS &amp; SOUND</h3>
+                    <p>Captions checked word by word, headline accurate, audio clean.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div>
+              <h2>What you <span class="serif">get.</span></h2>
+              <p class="section-lede"><strong>Done for you.</strong> You record the long-form video, and you get back finished short clips, posted for you on <strong>YouTube Shorts, Instagram Reels and Facebook Reels</strong>.</p>
+              <ul class="deliverables">
+                <li><strong>Short-form clipping</strong>
+                  <span>The strongest moments from podcasts, long interviews, live coaching sessions, webinars, talks and long-form YouTube videos, found for you. No timestamps needed from you.</span></li>
+                <li><strong>Clean 9:16 reframing</strong>
+                  <span>Speaker centred and readable on a phone.</span></li>
+                <li><strong>Captions in English &amp; German</strong>
+                  <span>Checked word by word, not left to auto-captions.</span></li>
+                <li><strong>Headlines &amp; B-roll</strong>
+                  <span>Where they help the clip land and keep moving.</span></li>
+                <li><strong>You approve, I schedule</strong>
+                  <span>Approve the clips through one weekly review link, and I handle the scheduling and posting.</span></li>
+                <li><strong>One revision round per clip</strong>
+                  <span>Send your changes in one pass and I'll turn them around.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= AVAILABILITY / CONTACT ================= -->
+      <section id="contact">
+        <div class="wrap">
+          <div class="contact-card">
+            <div>
+              <h2>You approve. <span class="serif">I schedule.</span></h2>
+              <p>
+                Publishing long-form video every week but posting short clips inconsistently? The easiest way
+                to judge the work is a small paid trial batch from one of your recordings. You get
+                finished short clips with hooks, captions and branding, ready to post. No timestamps
+                needed from you, no editing software and no daily uploading. And there is nothing
+                regular to commit to until you&rsquo;ve seen them.
+              </p>
+              <a class="btn btn-primary" href="#work">See the clips</a>
+            </div>
+            <dl class="avail">
+              <li><span class="k">Availability</span><span class="v"><span class="lime">●</span> Open to new engagements</span></li>
+              <li><span class="k">Engagement</span><span class="v">Remote, part-time / contract</span></li>
+              <li><span class="k">Capacity</span><span class="v">4-6 clips / week</span></li>
+              <li><span class="k">Languages</span><span class="v">English and German</span></li>
+              <li><span class="k">First step</span><span class="v">Paid trial batch</span></li>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© <span id="year">2026</span> Chigo</span>
+        <span>Short-form clips from long-form video. English and German.</span>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
